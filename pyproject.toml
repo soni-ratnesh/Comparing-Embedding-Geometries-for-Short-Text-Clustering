@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embedding-geometries"
+version = "0.1.0"
+description = "Controlled benchmark of embedding geometries for short-text clustering."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "scikit-learn>=1.3",
+  "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+sbert = ["sentence-transformers>=2.2"]
+mixed = ["torch>=2.0"]
+real-data = ["datasets>=2.14"]
+all = [
+  "sentence-transformers>=2.2",
+  "torch>=2.0",
+  "datasets>=2.14",
+]
+
+[tool.setuptools]
+packages = ["src", "src.geometries", "src.encoders", "src.denoisers",
+            "src.datasets", "src.clustering", "experiments"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310", "py311", "py312"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
